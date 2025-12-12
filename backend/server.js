@@ -3,9 +3,14 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
+// استيراد دالة الاتصال الجديدة
+const connectDB = require('./config/db');
 
 // لتحميل متغيرات البيئة من ملف .env
 dotenv.config();
+
+// استدعاء الاتصال بقاعدة البيانات
+connectDB();
 
 // إنشاء تطبيق Express
 const app = express();
