@@ -3,33 +3,35 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
-// استيراد دالة الاتصال الجديدة
-const connectDB = require('./config/db');
+const connectDB = require("./config/db");
+const { notFound, errorHandler } = require("./middleware/errorMiddleware"); // Import error handlers
+const userRoutes = require("./routes/userRoutes"); // Import User Routes
 
-// لتحميل متغيرات البيئة من ملف .env
 dotenv.config();
 
-// استدعاء الاتصال بقاعدة البيانات
 connectDB();
 
-// إنشاء تطبيق Express
 const app = express();
 
-// استخدام Middleware
-// للسماح للسيرفر بقراءة بيانات JSON في الطلبات
+// Middleware
 app.use(express.json());
-// للسماح للفرونت إند بالوصول إلى الـ API
 app.use(cors());
 
-// مسار تجريبي (Route)
+// Test route
 app.get("/", (req, res) => {
   res.send("API is running successfully!");
 });
 
-// تحديد المنفذ (Port)
+// Main Routes
+// All requests starting with /api/users will be handled by userRoutes
+app.use("/api/users", userRoutes);
+
+// Error Handling Middleware (MUST be placed after all routes)
+app.use(notFound);
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 5000;
 
-// تشغيل السيرفر
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
